@@ -180,7 +180,7 @@ These features are used as inputs to the trained prediction model.
 
 Information Technology Engineering Student
 
-- **GitHub:** [Krishna Chauhan](https://github.com/YOUR-USERNAME)
+- **GitHub:** [Krishna Chauhan](https://github.com/krishnachauhan13)
 - **LinkedIn:** [Krishna Chauhan](https://www.linkedin.com/in/krishna-07c/)
 
 ---
