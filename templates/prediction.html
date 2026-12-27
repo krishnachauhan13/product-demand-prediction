@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Predict Demand | DemandIQ{% endblock %}
+{% block page_heading %}Predict Demand{% endblock %}
+{% block content %}
+<div class="page-intro"><span class="eyebrow">MACHINE LEARNING INFERENCE</span><h2>Real-time demand forecast</h2><p>Enter product, pricing and market details to estimate expected demand in units.</p></div>
+<form method="POST" class="prediction-form">
+ <div class="form-section"><div class="form-section-title"><span>01</span><div><h3>Product & store specifications</h3><p>Choose the product and retail location.</p></div></div>
+  <div class="row g-3">
+   <div class="col-md-6"><label class="form-label">Store location ID</label><select class="form-select" name="store">{% for x in options.stores %}<option value="{{ x }}" {% if values.store==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+   <div class="col-md-6"><label class="form-label">Product SKU ID</label><select class="form-select" name="product">{% for x in options.products %}<option value="{{ x }}" {% if values.product==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+   <div class="col-md-6"><label class="form-label">Product category</label><select class="form-select" name="category">{% for x in options.categories %}<option value="{{ x }}" {% if values.category==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+   <div class="col-md-6"><label class="form-label">Geographic region</label><select class="form-select" name="region">{% for x in options.regions %}<option value="{{ x }}" {% if values.region==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+  </div>
+ </div>
+ <div class="form-section"><div class="form-section-title"><span>02</span><div><h3>Pricing & commercials</h3><p>Set retail price and promotional discount.</p></div></div>
+  <div class="row g-3">
+   <div class="col-md-6"><label class="form-label">Retail unit price ($)</label><input class="form-control" type="number" min="0" step="0.01" name="price" value="{{ values.price }}" required></div>
+   <div class="col-md-6"><label class="form-label">Competitor benchmark price ($)</label><input class="form-control" type="number" min="0" step="0.01" name="competitor_price" value="{{ values.competitor_price }}" required></div>
+   <div class="col-md-6"><label class="form-label">Promotional discount (%)</label><input class="form-control" type="number" min="0" max="100" step="0.1" name="discount" value="{{ values.discount }}" required></div>
+   <div class="col-md-6"><label class="form-label">Promotional campaign</label><select class="form-select" name="promotion"><option value="0" {% if values.promotion|string == '0' %}selected{% endif %}>Standard / No promotion</option><option value="1" {% if values.promotion|string == '1' %}selected{% endif %}>Active promotion</option></select></div>
+  </div>
+ </div>
+ <div class="form-section"><div class="form-section-title"><span>03</span><div><h3>Market & environmental conditions</h3><p>Specify the conditions around the forecast.</p></div></div>
+  <div class="row g-3">
+   <div class="col-md-6"><label class="form-label">Weather condition</label><select class="form-select" name="weather">{% for x in options.weather %}<option value="{{ x }}" {% if values.weather==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+   <div class="col-md-6"><label class="form-label">Epidemic / health advisory</label><select class="form-select" name="epidemic"><option value="0" {% if values.epidemic|string == '0' %}selected{% endif %}>Normal public health (0)</option><option value="1" {% if values.epidemic|string == '1' %}selected{% endif %}>Epidemic alert (1)</option></select></div>
+  </div>
+ </div>
+ <div class="form-section"><div class="form-section-title"><span>04</span><div><h3>Temporal & seasonal context</h3><p>Set the date for which demand should be estimated.</p></div></div>
+  <div class="row g-3">
+   <div class="col-md-6"><label class="form-label">Target forecasting date</label><input class="form-control" type="date" name="forecast_date" value="{{ values.forecast_date }}" required></div>
+   <div class="col-md-6"><label class="form-label">Seasonality classification</label><select class="form-select" name="season">{% for x in options.seasons %}<option value="{{ x }}" {% if values.season==x %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+  </div>
+ </div>
+ <button class="btn btn-primary btn-lg w-100 predict-button" type="submit">✦ &nbsp; Compute Product Demand Forecast</button>
+</form>
+{% if result %}
+<div class="result-panel">
+ <span class="hero-tag">MACHINE LEARNING DEMAND ESTIMATION</span><div class="result-kicker">Expected inventory velocity</div>
+ <div class="result-number">{{ result.demand }} <small>units</small></div>
+ <p>Recommended stock allocation for <strong>{{ result.product }}</strong> ({{ result.category }}) at <strong>Store {{ result.store }}</strong> ({{ result.region }} Region) on {{ result.forecast_date }}.</p>
+ <div class="result-metrics">
+  <div><small>Retail unit price</small><strong>${{ "%.2f"|format(values.price) }}</strong><span>{% if result.price_difference > 0 %}+{% endif %}${{ "%.2f"|format(result.price_difference) }} vs competitor</span></div>
+  <div><small>Estimated projected sales value</small><strong>${{ "{:,.2f}".format(result.revenue) }}</strong><span>After discount estimate</span></div>
+  <div><small>Promotional impact flag</small><strong>{{ "Active (Boosted)" if result.promotion == 1 else "Baseline Rate" }}</strong><span>Based on selected promotion flag</span></div>
+ </div>
+ <details class="feature-details"><summary>View processed feature vector sent to the model</summary><pre>{{ result.input_rows|tojson(indent=2) }}</pre></details>
+</div>
+{% endif %}
+{% endblock %}

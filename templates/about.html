@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}About | DemandIQ{% endblock %}
+{% block page_heading %}About Project{% endblock %}
+{% block content %}
+<div class="page-intro"><span class="eyebrow">PROJECT INFORMATION</span><h2>Turning retail data into demand estimates</h2><p>An overview of the objective, machine learning workflow, algorithms and technology stack.</p></div>
+<div class="about-grid">
+ <div class="info-card span-two"><div class="info-icon">◎</div><h3>Project objective</h3><p>The objective is to develop a machine learning system that predicts product demand using historical data and factors such as product category, store, region, price, discount, promotion, weather condition, competitor pricing, seasonality, epidemic condition and date-related features.</p></div>
+ <div class="info-card"><div class="info-icon">⌘</div><h3>Target variable</h3><p><strong>Demand</strong> — numeric target representing expected product demand in units.</p></div>
+ <div class="info-card"><div class="info-icon">♧</div><h3>Algorithms evaluated</h3><ul><li>Decision Tree Regressor</li><li>Random Forest Regressor</li><li>Extra Trees Regressor</li><li>Linear Regression</li><li>Gradient Boosting Regressor</li></ul></div>
+ <div class="info-card"><div class="info-icon">⇢</div><h3>Machine learning workflow</h3><ol><li>Data understanding</li><li>Data cleaning</li><li>Exploratory data analysis</li><li>Feature engineering</li><li>Train-test split</li><li>Data preprocessing</li><li>Model training</li><li>Model comparison and evaluation</li><li>Demand prediction</li></ol></div>
+ <div class="info-card"><div class="info-icon">▣</div><h3>Technology stack</h3><div class="tech-tags"><span>Python</span><span>Flask</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Bootstrap</span><span>Chart.js</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Joblib</span></div></div>
+</div>
+{% endblock %}

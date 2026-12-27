@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Data Insights | DemandIQ{% endblock %}
+{% block page_heading %}Data Insights{% endblock %}
+{% block content %}
+<div class="page-intro"><span class="eyebrow">EXPLORATORY DATA ANALYSIS</span><h2>Discover demand patterns</h2><p>Explore how product category, seasonality and promotions relate to average recorded demand.</p></div>
+<div class="charts-grid">
+ <div class="chart-card"><div class="chart-title"><div><span class="eyebrow">CATEGORY ANALYSIS</span><h3>Average demand by category</h3></div></div><canvas id="categoryChart"></canvas></div>
+ <div class="chart-card"><div class="chart-title"><div><span class="eyebrow">SEASONAL ANALYSIS</span><h3>Average demand by season</h3></div></div><canvas id="seasonChart"></canvas></div>
+ <div class="chart-card"><div class="chart-title"><div><span class="eyebrow">PROMOTION ANALYSIS</span><h3>Promotion vs no promotion</h3></div></div><canvas id="promotionChart"></canvas></div>
+ <div class="chart-card insight-note"><span class="insight-symbol">✦</span><span class="eyebrow">READ THE DATA</span><h3>What these charts show</h3><p>Values represent the mean of the <strong>Demand</strong> column for each group. These comparisons are descriptive and do not, by themselves, establish causation.</p></div>
+</div>
+<div class="section-heading"><div><span class="eyebrow">CATEGORY BREAKDOWN</span><h3>Demand summary</h3></div></div>
+<div class="table-card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Category</th><th>Mean Demand</th><th>Median Demand</th><th>Records</th></tr></thead><tbody>{% for row in category_summary %}<tr><td><strong>{{ row.Category }}</strong></td><td>{{ "%.2f"|format(row["mean"]) }}</td><td>{{ "%.2f"|format(row["median"]) }}</td><td>{{ "{:,}".format(row["count"]) }}</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}
+{% block scripts %}<script>
+const chartData = {{ charts|tojson }};
+makeBarChart('categoryChart', chartData.category_labels, chartData.category_values, 'Average demand (units)');
+makeBarChart('seasonChart', chartData.season_labels, chartData.season_values, 'Average demand (units)');
+makeBarChart('promotionChart', chartData.promotion_labels, chartData.promotion_values, 'Average demand (units)');
+</script>{% endblock %}

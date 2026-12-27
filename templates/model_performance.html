@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Model Performance | DemandIQ{% endblock %}
+{% block page_heading %}Model Performance{% endblock %}
+{% block content %}
+<div class="page-intro"><span class="eyebrow">REGRESSION MODEL EVALUATION</span><h2>Compare model performance</h2><p>Evaluation metrics below are loaded from the project's saved model comparison results.</p></div>
+<div class="best-model"><div><span class="hero-tag">LOWEST RMSE IN SAVED RESULTS</span><h2>{{ best.Model }}</h2><p>Best-ranked model by RMSE in the provided comparison file.</p></div><div class="best-score"><small>RMSE</small><strong>{{ "%.2f"|format(best.RMSE) }}</strong></div></div>
+<div class="stats-grid metric-grid">
+ <div class="stat-card"><div class="stat-value">{{ "%.2f"|format(best.MAE) }}</div><div class="stat-label">Best Model MAE</div><div class="stat-note">Mean Absolute Error</div></div>
+ <div class="stat-card"><div class="stat-value">{{ "%.2f"|format(best.RMSE) }}</div><div class="stat-label">Best Model RMSE</div><div class="stat-note">Root Mean Squared Error</div></div>
+ <div class="stat-card"><div class="stat-value">{{ "%.3f"|format(best.R2) }}</div><div class="stat-label">Best Model R²</div><div class="stat-note">Coefficient of determination</div></div>
+</div>
+<div class="section-heading"><div><span class="eyebrow">SAVED EVALUATION RESULTS</span><h3>Model comparison</h3></div></div>
+<div class="table-card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Rank</th><th>Model</th><th>MAE ↓</th><th>RMSE ↓</th><th>R² ↑</th></tr></thead><tbody>{% for row in rows %}<tr><td><span class="rank">{{ loop.index }}</span></td><td><strong>{{ row.Model }}</strong>{% if loop.first %} <span class="mini-badge">Best RMSE</span>{% endif %}</td><td>{{ "%.3f"|format(row.MAE) }}</td><td>{{ "%.3f"|format(row.RMSE) }}</td><td>{{ "%.4f"|format(row.R2) }}</td></tr>{% endfor %}</tbody></table></div></div>
+<div class="note-box"><strong>Metric interpretation:</strong> Lower MAE and RMSE generally indicate smaller prediction errors. Higher R² indicates that the model explains a larger proportion of target variance. The saved comparison lists Decision Tree as the lowest-RMSE model.</div>
+{% endblock %}
